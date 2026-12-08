@@ -3,8 +3,9 @@ pub fn calculate_robot_travel_distance(robot_instructions: &str) -> usize {
     let mut current_waypoint: char = 'r';
 
     let mut distance = 0;
+    
     for char in robot_instructions.chars() {
-        distance += (5 + waypoints.find(char).unwrap() - waypoints.find(current_waypoint).unwrap()) % 6 + 1;
+        distance += (5 + waypoints.find(char).unwrap() + 5 - waypoints.find(current_waypoint).unwrap()) % 6 + 1;
         current_waypoint = char;
     }
     
