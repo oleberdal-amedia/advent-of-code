@@ -1,11 +1,15 @@
 mod y2026;
 
+use std::fs;
+
 use y2026::*;
+
 
 fn main() {
     println!("Advent of Code");
     println!("2026");
-    println!("Day 1, pt.1: {}", d01::find_id_multiplication().0);
-    println!("Day 1, pt.2: {}", d01::find_id_multiplication().1);
-    println!("Day 2, pt.1: {}", d02::calculate_robot_travel_distance());
+    println!("Day 1, pt.1: {}", d01::find_id_multiplication(fs::read_to_string("src/y2026/input/d01.txt").unwrap()).0);
+    println!("Day 1, pt.2: {}", d01::find_id_multiplication(fs::read_to_string("src/y2026/input/d01.txt").unwrap()).1);
+    println!("Day 2, pt.1: {}", d02::calculate_robot_travel_distance(&fs::read_to_string("src/y2026/input/d02.txt").unwrap()));
+    println!("Day 2, pt.2: {}", d02::calculate_robot_travel_distance(d02::generate_longest_path(&fs::read_to_string("src/y2026/input/d02.txt").unwrap())));
 }

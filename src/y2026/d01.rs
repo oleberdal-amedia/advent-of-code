@@ -1,16 +1,13 @@
-use std::fs;
 use std::collections::HashMap;
 
 
-pub fn find_id_multiplication() -> (usize, usize) {
-    let ids = fs::read_to_string("src/y2026/input/d01.txt").unwrap();
-
+pub fn find_id_multiplication(ids: String) -> (usize, usize) {
     let mut id_count: HashMap<usize, usize> = HashMap::new();
     for id in ids.lines() {
         *id_count.entry(id.parse().unwrap()).or_insert(0) += 1;
     }
     
-    let mut sorted: Vec<_> = id_count.into_iter().collect();
+    let mut sorted: Vec<(usize, usize)> = id_count.into_iter().collect();
     sorted.sort_by_key(|item| item.1);
 
     let ids = sorted.into_iter().map(|vec| vec.0);
