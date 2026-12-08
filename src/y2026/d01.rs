@@ -3,10 +3,10 @@ use std::collections::HashMap;
 
 
 pub fn find_id_multiplication() -> (usize, usize) {
-    let content = fs::read_to_string("src/y2026/input/d01.txt").unwrap();
+    let ids = fs::read_to_string("src/y2026/input/d01.txt").unwrap();
 
     let mut id_count: HashMap<usize, usize> = HashMap::new();
-    for id in content.lines() {
+    for id in ids.lines() {
         *id_count.entry(id.parse().unwrap()).or_insert(0) += 1;
     }
     
