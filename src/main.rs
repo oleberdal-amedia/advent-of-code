@@ -16,6 +16,7 @@ fn main() {
         println!("Day 2, pt.1: {}", d02::calculate_robot_travel_distance(&fs::read_to_string("src/y2026/input/d02.txt").unwrap()));
         println!("Day 2, pt.2: {}", d02::calculate_robot_travel_distance(d02::generate_longest_path(&fs::read_to_string("src/y2026/input/d02.txt").unwrap())));
         println!("Day 3, pt.1: {}", d03::count_tree_squares(fs::read_to_string("src/y2026/input/d03.txt").unwrap()));
+        println!("Day 3, pt.2: {}", d03::count_omnidirectional_tree_squares(fs::read_to_string("src/y2026/input/d03.txt").unwrap()));
     }
-    println!("Day 3, pt.2: {}", d03::count_omnidirectional_tree_squares(fs::read_to_string("src/y2026/input/d03.txt").unwrap()));
+    println!("Day 4, pt.1: {}", d04::fewest_printing_instructions(&fs::read_to_string("src/y2026/input/d04.txt").unwrap()));
 }
