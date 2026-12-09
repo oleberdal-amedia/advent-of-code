@@ -1,48 +1,25 @@
-pub fn fewest_printing_instructions(instructions: &str) -> usize {
-    const COLORS: [char; 6] = ['r', 'o', 'y', 'g', 'b', 'v'];
-
-    let mut total_instructions: usize = 0;
-    'barcodes: for barcode in instructions.lines() {
-        let mut minimal_instructions: Vec<String> = vec![String::new()];
-
-        for instruction in barcode.chars() {
-            if instruction == '?' {
-                minimal_instructions = minimal_instructions
-                    .iter()
-                    .flat_map(|m| COLORS.iter().map(move |c| format!("{m}{c}")))
-                    .collect();
-            }
-            else {
-                for minimal_instruction in &mut minimal_instructions {
-                    minimal_instruction.push(instruction);
-                }
-                
-            }
-
-            for minimal_instruction in &minimal_instructions {
-                if check_minimal_instruction(minimal_instruction, barcode) {
-                    total_instructions += minimal_instruction.len();
-                    continue 'barcodes;
-                }
-            }
-        }
-    }
-
-    return total_instructions;
+pub fn fewest_printing_instructions(instructions: String) -> usize {
+    instructions.lines().map(shortest_pattern).sum()
 }
 
-fn check_minimal_instruction(minimal_instruction: &str, instruction: &str) -> bool {
-    let pattern: Vec<char> = minimal_instruction.chars().collect();
+fn shortest_pattern(barcode: &str) -> usize {
+    (1..=barcode.len())
+        .find(|length| fits_pattern_length(barcode, *length))
+        .unwrap()
+}
 
-    for (i, c) in instruction.chars().enumerate() {
-        if c == '?' {
+fn fits_pattern_length(barcode: &str, length: usize) -> bool {
+    let mut pattern = vec!['?'; length];
+    for (i, color) in barcode.chars().enumerate() {
+        if color == '?' {
             continue;
-        } 
-        
-        if c != pattern[i % pattern.len()] {
+        }
+        let slot = &mut pattern[i % length];
+        if *slot == '?' {
+            *slot = color;
+        } else if *slot != color {
             return false;
         }
     }
-
-    return true;
+    true
 }
