@@ -19,6 +19,7 @@ fn main() {
         println!("Day 3, pt.2: {}", d03::count_omnidirectional_tree_squares(fs::read_to_string("src/y2026/input/d03.txt").unwrap()));
         println!("Day 4, pt.1: {}", d04::fewest_printing_instructions(fs::read_to_string("src/y2026/input/d04.txt").unwrap()));
         println!("Day 4, pt.2: {}", d04::fewest_printing_instructions(fs::read_to_string("src/y2026/input/d04.txt").unwrap().replace('\n', "")));
+        println!("Day 5, pt.1: {}", d05::sum_of_possible_microwave_presses(fs::read_to_string("src/y2026/input/d05.txt").unwrap(), Some(3)));
     }
-    //println!("Day 5, pt.1: {}", d05::day05(fs::read_to_string("src/y2026/input/d05.txt").unwrap()));
+    println!("Day 5, pt.2: {}", d05::sum_of_possible_microwave_presses(fs::read_to_string("src/y2026/input/d05.txt").unwrap(), None));
 }
