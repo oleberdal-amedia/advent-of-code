@@ -9,7 +9,7 @@ fn shortest_pattern(barcode: &str) -> usize {
 }
 
 fn fits_pattern_length(barcode: &str, length: usize) -> bool {
-    let mut pattern = vec!['?'; length];
+    let mut pattern: Vec<char> = vec!['?'; length];
     for (i, color) in barcode.chars().enumerate() {
         if color == '?' {
             continue;
